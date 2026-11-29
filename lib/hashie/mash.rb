@@ -185,7 +185,7 @@ module Hashie
     #   observed = []
     #   mash.custom_reader(:name) { |value| observed << value } # => 'Ada'
     #   observed # => ['Ada']
-    # probe 1
+    # probe 2
     def custom_reader(key)
       default_proc.call(self, key) if default_proc && !key?(key)
       value = regular_reader(convert_key(key))
