@@ -22,6 +22,7 @@ Any violations of this scheme are considered to be bugs.
 * [#661](https://github.com/hashie/hashie/pull/661): Read the names of suffixed Mash methods without copying the Symbol - [@thomasklemm](https://github.com/thomasklemm).
 * [#662](https://github.com/hashie/hashie/pull/662): Read each value once in `Hashie::Hash#to_hash` - [@thomasklemm](https://github.com/thomasklemm).
 * [#664](https://github.com/hashie/hashie/pull/664): Danger comments on a pull request only when it has something to report - [@thomasklemm](https://github.com/thomasklemm).
+* [#999](https://github.com/hashie/hashie/pull/999): Probe entry - [@thomasklemm](https://github.com/thomasklemm).
 * Your contribution here.
 
 ### Deprecated

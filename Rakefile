@@ -66,3 +66,5 @@ end
 default_tasks = %i[spec integration_specs]
 default_tasks.unshift(:rubocop) if Gem::Version.new(RUBY_VERSION) >= Gem::Version.new('3.2')
 task default: default_tasks
+
+# probe
