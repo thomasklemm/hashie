@@ -493,7 +493,7 @@ module Hashie
     #   mash.prefix_method?(:missing?) # => false
     def prefix_method?(method_name)
       method_name = method_name.to_s
-      SUFFIXES_BY_BYTE.key?(method_name.getbyte(-1)) && key?(method_name.chop)
+      method_name.end_with?(*ALLOWED_SUFFIXES) && key?(method_name.chop)
     end
 
     # @example Use dynamic assignment, queries, and nested initialization
@@ -592,7 +592,7 @@ module Hashie
     def _method_name_and_suffix(method_name)
       name = method_name.is_a?(Symbol) ? method_name.name : method_name.to_s
       suffix = SUFFIXES_BY_BYTE[name.getbyte(-1)]
-      if suffix
+      if suffix && name.end_with?(suffix)
         [name[0..-2], suffix]
       else
         [method_name.is_a?(Symbol) ? method_name.to_s : name, nil]
@@ -601,7 +601,8 @@ module Hashie
 
     def _method_suffix(method_name)
       method_name = method_name.is_a?(Symbol) ? method_name.name : method_name.to_s
-      SUFFIXES_BY_BYTE[method_name.getbyte(-1)]
+      suffix = SUFFIXES_BY_BYTE[method_name.getbyte(-1)]
+      suffix if suffix && method_name.end_with?(suffix)
     end
 
     protected
